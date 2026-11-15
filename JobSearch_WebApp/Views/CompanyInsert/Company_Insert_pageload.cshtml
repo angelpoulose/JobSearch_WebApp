@@ -7,15 +7,79 @@
 <h2>Company_Insert_pageload</h2>
 <div>
     @using (Html.BeginForm("RegisterClick", "CompanyInsert", FormMethod.Post))
-            {
-                <div>
-                    <label>
-                        Company Name:
-                    </label>
-                    <div>
-                        @Html.TextBoxFor(m=>m.company_name)
-                        @Html.ValidationMessageFor(m=>m.company_name)
-                    </div>
-                </div>
-            }
+    {
+        <div>
+            <label>
+                Company Name:
+            </label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.company_name)
+            @Html.ValidationMessageFor(m => m.company_name)
+        </div>
+        <div>
+            <label>
+                Company Email:
+            </label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.company_email)
+            @Html.ValidationMessageFor(m => m.company_email)
+        </div>
+        <div>
+            <label>
+                Company Phone:
+            </label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Phone)
+            @Html.ValidationMessageFor(m => m.Phone)
+        </div>
+        <div>
+            <label>
+                Company location:
+            </label>
+        </div>
+        <div>
+            @Html.TextAreaFor(m => m.company_loc)
+        </div>
+        <div>
+            <label>
+                Website Address:
+            </label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.website_addr)
+            @Html.ValidationMessageFor(m => m.website_addr)
+        </div>
+        <div>
+            <label>
+                user name:
+            </label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.username)
+            @Html.ValidationMessageFor(m => m.username)
+        </div>
+        <div>
+            <label>
+                Password:
+            </label>
+        </div>
+        <div>
+            @Html.PasswordFor(m => m.password)
+            @Html.ValidationMessageFor(m => m.password)
+        </div>
+        <div>
+            <label>
+                Confirm Password:
+            </label>
+        </div>
+        <div>
+            @Html.PasswordFor(m => m.con_password)
+            @Html.ValidationMessageFor(m => m.con_password)
+        </div>
+        <input type="submit" value="Register" />
+        @Html.DisplayFor(m => m.msg)
+    }
 </div>

@@ -37,6 +37,7 @@ namespace JobSearch_WebApp.Controllers
             {
                 return View("Company_Insert_pageload", clsobj);
             }
+            ModelState.Clear();
             return View("Company_Insert_pageload", clsobj);
         }
     }
