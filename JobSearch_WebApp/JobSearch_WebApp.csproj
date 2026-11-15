@@ -156,6 +156,7 @@
       <DependentUpon>Model1.edmx</DependentUpon>
     </Compile>
     <Compile Include="Models\CompanyInsert.cs" />
+    <Compile Include="Models\LoginCls.cs" />
     <Compile Include="Models\UserInsert.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="User_Table.cs">
