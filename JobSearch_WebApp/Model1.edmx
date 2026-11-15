@@ -1,0 +1,267 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="JobSearchDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Company_table">
+          <Key>
+            <PropertyRef Name="company_id" />
+          </Key>
+          <Property Name="company_id" Type="int" Nullable="false" />
+          <Property Name="company_name" Type="varchar" MaxLength="250" />
+          <Property Name="company_email" Type="varchar" MaxLength="250" />
+          <Property Name="company_phone" Type="bigint" />
+          <Property Name="company_location" Type="varchar" MaxLength="500" />
+          <Property Name="website_address" Type="nvarchar" MaxLength="800" />
+          <Property Name="company_status" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="login_table">
+          <Key>
+            <PropertyRef Name="login_id" />
+          </Key>
+          <Property Name="login_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="reg_id" Type="int" />
+          <Property Name="user_name" Type="varchar" MaxLength="200" />
+          <Property Name="password" Type="varchar" MaxLength="300" />
+          <Property Name="log_type" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="User_Table">
+          <Key>
+            <PropertyRef Name="user_id" />
+          </Key>
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="user_name" Type="varchar" MaxLength="50" />
+          <Property Name="user_age" Type="int" />
+          <Property Name="user_email" Type="varchar" MaxLength="150" />
+          <Property Name="user_phone" Type="bigint" />
+          <Property Name="user_gender" Type="varchar" MaxLength="50" />
+          <Property Name="user_state" Type="varchar" MaxLength="120" />
+          <Property Name="user_qualification" Type="varchar" MaxLength="500" />
+          <Property Name="user_photo" Type="varchar" MaxLength="500" />
+          <Property Name="user_experience_years" Type="int" />
+          <Property Name="current_location" Type="nvarchar" MaxLength="500" />
+          <Property Name="skills" Type="varchar" MaxLength="500" />
+          <Property Name="user_status" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <Function Name="sp_company_Insert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="com_id" Type="int" Mode="In" />
+          <Parameter Name="company_name" Type="varchar" Mode="In" />
+          <Parameter Name="company_email" Type="varchar" Mode="In" />
+          <Parameter Name="company_phone" Type="bigint" Mode="In" />
+          <Parameter Name="loc" Type="varchar" Mode="In" />
+          <Parameter Name="website" Type="varchar" Mode="In" />
+          <Parameter Name="status" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_count_id" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="una" Type="varchar" Mode="In" />
+          <Parameter Name="pw" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_get_id" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="una" Type="varchar" Mode="In" />
+          <Parameter Name="pw" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_log_type" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="una" Type="varchar" Mode="In" />
+          <Parameter Name="pw" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_loginInsert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="reg_id" Type="int" Mode="In" />
+          <Parameter Name="una" Type="varchar" Mode="In" />
+          <Parameter Name="pw" Type="varchar" Mode="In" />
+          <Parameter Name="log_type" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_max_id" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_User_Insert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="user_id" Type="int" Mode="In" />
+          <Parameter Name="user_name" Type="varchar" Mode="In" />
+          <Parameter Name="user_age" Type="int" Mode="In" />
+          <Parameter Name="user_email" Type="varchar" Mode="In" />
+          <Parameter Name="user_phone" Type="bigint" Mode="In" />
+          <Parameter Name="user_gender" Type="varchar" Mode="In" />
+          <Parameter Name="user_state" Type="varchar" Mode="In" />
+          <Parameter Name="user_qual" Type="varchar" Mode="In" />
+          <Parameter Name="user_photo" Type="varchar" Mode="In" />
+          <Parameter Name="user_exp" Type="int" Mode="In" />
+          <Parameter Name="loc" Type="nvarchar" Mode="In" />
+          <Parameter Name="skills" Type="varchar" Mode="In" />
+          <Parameter Name="status" Type="varchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="JobSearchDBModelStoreContainer">
+          <EntitySet Name="Company_table" EntityType="Self.Company_table" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="login_table" EntityType="Self.login_table" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="User_Table" EntityType="Self.User_Table" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="JobSearchDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Company_table">
+          <Key>
+            <PropertyRef Name="company_id" />
+          </Key>
+          <Property Name="company_id" Type="Int32" Nullable="false" />
+          <Property Name="company_name" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="company_email" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="company_phone" Type="Int64" />
+          <Property Name="company_location" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="website_address" Type="String" MaxLength="800" FixedLength="false" Unicode="true" />
+          <Property Name="company_status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="login_table">
+          <Key>
+            <PropertyRef Name="login_id" />
+          </Key>
+          <Property Name="login_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="reg_id" Type="Int32" />
+          <Property Name="user_name" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="password" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+          <Property Name="log_type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="User_Table">
+          <Key>
+            <PropertyRef Name="user_id" />
+          </Key>
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="user_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="user_age" Type="Int32" />
+          <Property Name="user_email" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="user_phone" Type="Int64" />
+          <Property Name="user_gender" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="user_qualification" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="user_photo" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="user_experience_years" Type="Int32" />
+          <Property Name="current_location" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="skills" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="user_status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="user_state" Type="String" MaxLength="120" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityContainer Name="JobSearchDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Company_table" EntityType="Self.Company_table" />
+          <EntitySet Name="login_table" EntityType="Self.login_table" />
+          <EntitySet Name="User_Table" EntityType="Self.User_Table" />
+          <FunctionImport Name="sp_company_Insert">
+            <Parameter Name="com_id" Mode="In" Type="Int32" />
+            <Parameter Name="company_name" Mode="In" Type="String" />
+            <Parameter Name="company_email" Mode="In" Type="String" />
+            <Parameter Name="company_phone" Mode="In" Type="Int64" />
+            <Parameter Name="loc" Mode="In" Type="String" />
+            <Parameter Name="website" Mode="In" Type="String" />
+            <Parameter Name="status" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_count_id" ReturnType="Collection(Int32)">
+            <Parameter Name="una" Mode="In" Type="String" />
+            <Parameter Name="pw" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_get_id" ReturnType="Collection(Int32)">
+            <Parameter Name="una" Mode="In" Type="String" />
+            <Parameter Name="pw" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_log_type" ReturnType="Collection(String)">
+            <Parameter Name="una" Mode="In" Type="String" />
+            <Parameter Name="pw" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_loginInsert">
+            <Parameter Name="reg_id" Mode="In" Type="Int32" />
+            <Parameter Name="una" Mode="In" Type="String" />
+            <Parameter Name="pw" Mode="In" Type="String" />
+            <Parameter Name="log_type" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_max_id" ReturnType="Collection(Int32)" />
+          <FunctionImport Name="sp_User_Insert">
+            <Parameter Name="user_id" Mode="In" Type="Int32" />
+            <Parameter Name="user_name" Mode="In" Type="String" />
+            <Parameter Name="user_age" Mode="In" Type="Int32" />
+            <Parameter Name="user_email" Mode="In" Type="String" />
+            <Parameter Name="user_phone" Mode="In" Type="Int64" />
+            <Parameter Name="user_gender" Mode="In" Type="String" />
+            <Parameter Name="user_state" Mode="In" Type="String" />
+            <Parameter Name="user_qual" Mode="In" Type="String" />
+            <Parameter Name="user_photo" Mode="In" Type="String" />
+            <Parameter Name="user_exp" Mode="In" Type="Int32" />
+            <Parameter Name="loc" Mode="In" Type="String" />
+            <Parameter Name="skills" Mode="In" Type="String" />
+            <Parameter Name="status" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="JobSearchDBModelStoreContainer" CdmEntityContainer="JobSearchDBEntities">
+          <EntitySetMapping Name="Company_table">
+            <EntityTypeMapping TypeName="JobSearchDBModel.Company_table">
+              <MappingFragment StoreEntitySet="Company_table">
+                <ScalarProperty Name="company_id" ColumnName="company_id" />
+                <ScalarProperty Name="company_name" ColumnName="company_name" />
+                <ScalarProperty Name="company_email" ColumnName="company_email" />
+                <ScalarProperty Name="company_phone" ColumnName="company_phone" />
+                <ScalarProperty Name="company_location" ColumnName="company_location" />
+                <ScalarProperty Name="website_address" ColumnName="website_address" />
+                <ScalarProperty Name="company_status" ColumnName="company_status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="login_table">
+            <EntityTypeMapping TypeName="JobSearchDBModel.login_table">
+              <MappingFragment StoreEntitySet="login_table">
+                <ScalarProperty Name="login_id" ColumnName="login_id" />
+                <ScalarProperty Name="reg_id" ColumnName="reg_id" />
+                <ScalarProperty Name="user_name" ColumnName="user_name" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="log_type" ColumnName="log_type" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="User_Table">
+            <EntityTypeMapping TypeName="JobSearchDBModel.User_Table">
+              <MappingFragment StoreEntitySet="User_Table">
+                <ScalarProperty Name="user_state" ColumnName="user_state" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="user_name" ColumnName="user_name" />
+                <ScalarProperty Name="user_age" ColumnName="user_age" />
+                <ScalarProperty Name="user_email" ColumnName="user_email" />
+                <ScalarProperty Name="user_phone" ColumnName="user_phone" />
+                <ScalarProperty Name="user_gender" ColumnName="user_gender" />
+                <ScalarProperty Name="user_qualification" ColumnName="user_qualification" />
+                <ScalarProperty Name="user_photo" ColumnName="user_photo" />
+                <ScalarProperty Name="user_experience_years" ColumnName="user_experience_years" />
+                <ScalarProperty Name="current_location" ColumnName="current_location" />
+                <ScalarProperty Name="skills" ColumnName="skills" />
+                <ScalarProperty Name="user_status" ColumnName="user_status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_company_Insert" FunctionName="JobSearchDBModel.Store.sp_company_Insert" />
+          <FunctionImportMapping FunctionImportName="sp_count_id" FunctionName="JobSearchDBModel.Store.sp_count_id" />
+          <FunctionImportMapping FunctionImportName="sp_get_id" FunctionName="JobSearchDBModel.Store.sp_get_id" />
+          <FunctionImportMapping FunctionImportName="sp_log_type" FunctionName="JobSearchDBModel.Store.sp_log_type" />
+          <FunctionImportMapping FunctionImportName="sp_loginInsert" FunctionName="JobSearchDBModel.Store.sp_loginInsert" />
+          <FunctionImportMapping FunctionImportName="sp_max_id" FunctionName="JobSearchDBModel.Store.sp_max_id" />
+          <FunctionImportMapping FunctionImportName="sp_User_Insert" FunctionName="JobSearchDBModel.Store.sp_User_Insert" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

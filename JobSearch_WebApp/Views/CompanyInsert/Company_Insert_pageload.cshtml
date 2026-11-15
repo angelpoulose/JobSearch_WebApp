@@ -1,0 +1,21 @@
+﻿@model JobSearch_WebApp.Models.CompanyInsert
+@{
+    ViewBag.Title = "Company_Insert_pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Company_Insert_pageload</h2>
+<div>
+    @using (Html.BeginForm("RegisterClick", "CompanyInsert", FormMethod.Post))
+            {
+                <div>
+                    <label>
+                        Company Name:
+                    </label>
+                    <div>
+                        @Html.TextBoxFor(m=>m.company_name)
+                        @Html.ValidationMessageFor(m=>m.company_name)
+                    </div>
+                </div>
+            }
+</div>

@@ -1,0 +1,117 @@
+﻿@model JobSearch_WebApp.Models.UserInsert
+@{
+    ViewBag.Title = "UserInsert_pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>UserInsert_pageload</h2>
+<div>
+    @using (Html.BeginForm("RegisterClick", "UserInsert", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <div>
+            <label>Name:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.name)
+            @Html.ValidationMessageFor(m => m.name)
+        </div>
+        <div>
+            <label>Age:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.age)
+            @Html.ValidationMessageFor(m => m.age)
+        </div>
+        <div>
+            <label>email:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.email)
+            @Html.ValidationMessageFor(m => m.email)
+        </div>
+        <div>
+            <label>Phone:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.phone)
+            @Html.ValidationMessageFor(m => m.phone)
+        </div>
+        <div>
+            <label>Gender:</label>
+        </div>
+        <div>
+            Male
+            @Html.RadioButtonFor(m => m.gender, "Male")
+            Female
+            @Html.RadioButtonFor(m => m.gender, "Female")
+        </div>
+        <div>
+            <label>State:</label>
+        </div>
+        <div>
+
+            @Html.DropDownList("ddlstate", (SelectList)ViewBag.AllStates, "--Select--", new { @class = "form-control" })
+
+        </div>
+        <div>
+            <label>Qualification:</label>
+        </div>
+        <div>
+            @foreach (var item in Model.MyQual)
+            {
+                <input type="checkbox" value="@item.Value" name="selectedQual" id="@item.Value" checked="@item.IsChecked"/>@Html.Raw(item.Text)
+            }
+        </div>
+        <div>
+            <label>Photo:</label>
+        </div>
+        <div>
+            @Html.TextBox("file", "", new { Type = "file" })
+        </div>
+        <div>
+            <label>Experience (in years):</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.exp_years)
+        </div>
+        <div>
+            <label>Current location:</label>
+        </div>
+        <div>
+            @Html.TextAreaFor(m=>m.cur_loc)
+        </div>
+        <div>
+            <label>Skills:</label>
+        </div>
+        <div>
+            @foreach (var item in Model.MySkills)
+            {
+                <input type="checkbox" value="@item.Value" name="selectedSkills" id="@item.Value" checked="@item.IsChecked"/>@Html.Raw(item.Text)
+            }
+        </div>
+        <div>
+            <label>Username:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.username)
+            @Html.ValidationMessageFor(m => m.username)
+        </div>
+        <div>
+            <label>Password:</label>
+        </div>
+        <div>
+            @Html.PasswordFor(m => m.password)
+        </div>
+        <div>
+            <label>Confirm Password:</label>
+        </div>
+        <div>
+            @Html.PasswordFor(m => m.con_password)
+            @Html.ValidationMessageFor(m => m.con_password)
+        </div>
+        <div>
+            <input type="submit" value="Insert" />
+            @Html.DisplayFor(m => m.msg)
+        </div>
+    }
+</div>
