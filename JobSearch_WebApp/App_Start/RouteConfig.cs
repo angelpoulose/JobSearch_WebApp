@@ -16,7 +16,7 @@ namespace JobSearch_WebApp
             routes.MapRoute(
                 name: "Default",
                 url: "{controller}/{action}/{id}",
-                defaults: new { controller = "CompanyInsert", action = "Company_Insert_pageload", id = UrlParameter.Optional }
+                defaults: new { controller = "Login", action = "Login_Pageload", id = UrlParameter.Optional }
             );
         }
     }

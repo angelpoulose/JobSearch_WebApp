@@ -133,6 +133,7 @@
     </Compile>
     <Compile Include="Controllers\CompanyInsertController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\LoginController.cs" />
     <Compile Include="Controllers\UserInsertController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -218,6 +219,9 @@
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\UserInsert\UserInsert_pageload.cshtml" />
     <Content Include="Views\CompanyInsert\Company_Insert_pageload.cshtml" />
+    <Content Include="Views\Login\Login_Pageload.cshtml" />
+    <Content Include="Views\Login\user_pageload.cshtml" />
+    <Content Include="Views\Login\company_Pageload.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
