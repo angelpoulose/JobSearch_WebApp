@@ -185,5 +185,62 @@ namespace JobSearch_WebApp
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_User_Insert", user_idParameter, user_nameParameter, user_ageParameter, user_emailParameter, user_phoneParameter, user_genderParameter, user_stateParameter, user_qualParameter, user_photoParameter, user_expParameter, locParameter, skillsParameter, statusParameter);
         }
+    
+        public virtual int sp_InsertJob(Nullable<int> company_id, string job_title, string job_desc, string job_loc, string job_type, Nullable<decimal> min_salary, Nullable<decimal> max_salary, string experience_required, string qualification, string skills, Nullable<System.DateTime> posted_date, Nullable<System.DateTime> last_date, string job_status)
+        {
+            var company_idParameter = company_id.HasValue ?
+                new ObjectParameter("company_id", company_id) :
+                new ObjectParameter("company_id", typeof(int));
+    
+            var job_titleParameter = job_title != null ?
+                new ObjectParameter("Job_title", job_title) :
+                new ObjectParameter("Job_title", typeof(string));
+    
+            var job_descParameter = job_desc != null ?
+                new ObjectParameter("Job_desc", job_desc) :
+                new ObjectParameter("Job_desc", typeof(string));
+    
+            var job_locParameter = job_loc != null ?
+                new ObjectParameter("Job_loc", job_loc) :
+                new ObjectParameter("Job_loc", typeof(string));
+    
+            var job_typeParameter = job_type != null ?
+                new ObjectParameter("Job_type", job_type) :
+                new ObjectParameter("Job_type", typeof(string));
+    
+            var min_salaryParameter = min_salary.HasValue ?
+                new ObjectParameter("min_salary", min_salary) :
+                new ObjectParameter("min_salary", typeof(decimal));
+    
+            var max_salaryParameter = max_salary.HasValue ?
+                new ObjectParameter("max_salary", max_salary) :
+                new ObjectParameter("max_salary", typeof(decimal));
+    
+            var experience_requiredParameter = experience_required != null ?
+                new ObjectParameter("experience_required", experience_required) :
+                new ObjectParameter("experience_required", typeof(string));
+    
+            var qualificationParameter = qualification != null ?
+                new ObjectParameter("Qualification", qualification) :
+                new ObjectParameter("Qualification", typeof(string));
+    
+            var skillsParameter = skills != null ?
+                new ObjectParameter("Skills", skills) :
+                new ObjectParameter("Skills", typeof(string));
+    
+            var posted_dateParameter = posted_date.HasValue ?
+                new ObjectParameter("posted_date", posted_date) :
+                new ObjectParameter("posted_date", typeof(System.DateTime));
+    
+            var last_dateParameter = last_date.HasValue ?
+                new ObjectParameter("last_date", last_date) :
+                new ObjectParameter("last_date", typeof(System.DateTime));
+    
+            var job_statusParameter = job_status != null ?
+                new ObjectParameter("job_status", job_status) :
+                new ObjectParameter("job_status", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_InsertJob", company_idParameter, job_titleParameter, job_descParameter, job_locParameter, job_typeParameter, min_salaryParameter, max_salaryParameter, experience_requiredParameter, qualificationParameter, skillsParameter, posted_dateParameter, last_dateParameter, job_statusParameter);
+        }
     }
 }

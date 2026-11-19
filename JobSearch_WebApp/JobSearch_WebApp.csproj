@@ -133,6 +133,7 @@
     </Compile>
     <Compile Include="Controllers\CompanyInsertController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\JobInsertController.cs" />
     <Compile Include="Controllers\LoginController.cs" />
     <Compile Include="Controllers\UserInsertController.cs" />
     <Compile Include="Global.asax.cs">
@@ -157,6 +158,7 @@
       <DependentUpon>Model1.edmx</DependentUpon>
     </Compile>
     <Compile Include="Models\CompanyInsert.cs" />
+    <Compile Include="Models\JobPostInsertCls.cs" />
     <Compile Include="Models\LoginCls.cs" />
     <Compile Include="Models\UserInsert.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -222,6 +224,7 @@
     <Content Include="Views\Login\Login_Pageload.cshtml" />
     <Content Include="Views\Login\user_pageload.cshtml" />
     <Content Include="Views\Login\company_Pageload.cshtml" />
+    <Content Include="Views\JobInsert\JobInsert_pageload.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

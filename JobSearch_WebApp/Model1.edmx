@@ -62,6 +62,21 @@
           <Parameter Name="una" Type="varchar" Mode="In" />
           <Parameter Name="pw" Type="varchar" Mode="In" />
         </Function>
+        <Function Name="sp_InsertJob" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="company_id" Type="int" Mode="In" />
+          <Parameter Name="Job_title" Type="varchar" Mode="In" />
+          <Parameter Name="Job_desc" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="Job_loc" Type="varchar" Mode="In" />
+          <Parameter Name="Job_type" Type="varchar" Mode="In" />
+          <Parameter Name="min_salary" Type="decimal" Mode="In" />
+          <Parameter Name="max_salary" Type="decimal" Mode="In" />
+          <Parameter Name="experience_required" Type="varchar" Mode="In" />
+          <Parameter Name="Qualification" Type="varchar" Mode="In" />
+          <Parameter Name="Skills" Type="nvarchar" Mode="In" />
+          <Parameter Name="posted_date" Type="date" Mode="In" />
+          <Parameter Name="last_date" Type="date" Mode="In" />
+          <Parameter Name="job_status" Type="varchar" Mode="In" />
+        </Function>
         <Function Name="sp_log_type" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="una" Type="varchar" Mode="In" />
           <Parameter Name="pw" Type="varchar" Mode="In" />
@@ -184,6 +199,21 @@
             <Parameter Name="skills" Mode="In" Type="String" />
             <Parameter Name="status" Mode="In" Type="String" />
           </FunctionImport>
+          <FunctionImport Name="sp_InsertJob">
+            <Parameter Name="company_id" Mode="In" Type="Int32" />
+            <Parameter Name="Job_title" Mode="In" Type="String" />
+            <Parameter Name="Job_desc" Mode="In" Type="String" />
+            <Parameter Name="Job_loc" Mode="In" Type="String" />
+            <Parameter Name="Job_type" Mode="In" Type="String" />
+            <Parameter Name="min_salary" Mode="In" Type="Decimal" />
+            <Parameter Name="max_salary" Mode="In" Type="Decimal" />
+            <Parameter Name="experience_required" Mode="In" Type="String" />
+            <Parameter Name="Qualification" Mode="In" Type="String" />
+            <Parameter Name="Skills" Mode="In" Type="String" />
+            <Parameter Name="posted_date" Mode="In" Type="DateTime" />
+            <Parameter Name="last_date" Mode="In" Type="DateTime" />
+            <Parameter Name="job_status" Mode="In" Type="String" />
+          </FunctionImport>
         </EntityContainer>
       </Schema>
     </edmx:ConceptualModels>
@@ -241,6 +271,7 @@
           <FunctionImportMapping FunctionImportName="sp_loginInsert" FunctionName="JobSearchDBModel.Store.sp_loginInsert" />
           <FunctionImportMapping FunctionImportName="sp_max_id" FunctionName="JobSearchDBModel.Store.sp_max_id" />
           <FunctionImportMapping FunctionImportName="sp_User_Insert" FunctionName="JobSearchDBModel.Store.sp_User_Insert" />
+          <FunctionImportMapping FunctionImportName="sp_InsertJob" FunctionName="JobSearchDBModel.Store.sp_InsertJob" />
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

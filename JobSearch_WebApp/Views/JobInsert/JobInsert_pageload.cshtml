@@ -1,0 +1,103 @@
+﻿@model JobSearch_WebApp.Models.JobPostInsertCls
+@{
+    ViewBag.Title = "JobInsert_pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>JobInsert_pageload</h2>
+<div>
+    @using (Html.BeginForm("JobInsert_Click", "JobInsert", FormMethod.Post))
+            {
+                <div>
+                    <label>Job Title:</label>
+                </div>
+                <div>
+                    @Html.TextBoxFor(m=>m.Job_title)
+                    @Html.ValidationMessageFor(m=>m.Job_title)
+                </div>
+                <div>
+            <label>Job Description:</label>
+        </div>
+        <div>
+            @Html.TextAreaFor(m => m.Job_desc)
+            @Html.ValidationMessageFor(m => m.Job_desc)
+        </div>
+
+        <div>
+            <label>Job Location:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Job_loc)
+            @Html.ValidationMessageFor(m => m.Job_loc)
+        </div>
+
+        <div>
+            <label>Job Type:</label>
+        </div>
+        <div>
+            @Html.DropDownListFor(m => m.Job_type,
+                new List<SelectListItem>
+                {
+                    new SelectListItem { Text = "Full Time", Value = "Full Time" },
+                    new SelectListItem { Text = "Part Time", Value = "Part Time" },
+                    new SelectListItem { Text = "Internship", Value = "Internship" },
+                    new SelectListItem { Text = "Contract", Value = "Contract" }
+                }, "--Select Job Type--")
+            @Html.ValidationMessageFor(m => m.Job_type)
+        </div>
+
+        <div>
+            <label>Minimum Salary:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.min_salary)
+        </div>
+
+        <div>
+            <label>Maximum Salary:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.max_salary)
+        </div>
+
+        <div>
+            <label>Experience Required:</label>
+        </div>
+        <div>
+            @Html.DropDownListFor(m => m.experience_required,
+                new List<SelectListItem>
+                {
+                    new SelectListItem { Text = "Fresher", Value = "Fresher" },
+                    new SelectListItem { Text = "0-2 Years", Value = "0-2 Years" },
+                    new SelectListItem { Text = "2-4 Years", Value = "2-5 Years" },
+                    new SelectListItem { Text = "5+ Years", Value = "5+ Years" }
+                }, "--Select Experience--")
+        </div>
+
+        <div>
+            <label>Qualification:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Qualification)
+        </div>
+
+        <div>
+            <label>Skills:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Skills)
+        </div>
+
+        <div>
+            <label>Last Date to Apply:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.last_date, new { type = "date" })
+        </div>
+
+        <div>
+            <input type="submit" value="Post Job" />
+            @Html.DisplayFor(m=>m.msg)
+        </div>
+            }
+</div>
