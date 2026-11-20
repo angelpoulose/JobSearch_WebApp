@@ -21,8 +21,11 @@ namespace JobSearch_WebApp.Controllers
                 int company_id = Convert.ToInt32(Session["reg_id"]);
                 clsobj.posted_date = DateTime.Now;
                 dbobj.sp_InsertJob(company_id, clsobj.Job_title, clsobj.Job_desc, clsobj.Job_loc, clsobj.Job_type, clsobj.min_salary, clsobj.max_salary, clsobj.experience_required, clsobj.Qualification, clsobj.Skills, clsobj.posted_date, clsobj.last_date, "active");
-                clsobj.msg = "successfully inserted";
-                return View("JobInsert_pageload", clsobj);
+                ModelState.Clear();
+                JobPostInsertCls newobj = new JobPostInsertCls();
+                newobj.msg = "Job posted successfully!";
+                return View("JobInsert_pageload", newobj);
+                
             }
             return View("JobInsert_pageload", clsobj);
         }
