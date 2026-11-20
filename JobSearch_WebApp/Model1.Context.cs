@@ -242,5 +242,19 @@ namespace JobSearch_WebApp
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_InsertJob", company_idParameter, job_titleParameter, job_descParameter, job_locParameter, job_typeParameter, min_salaryParameter, max_salaryParameter, experience_requiredParameter, qualificationParameter, skillsParameter, posted_dateParameter, last_dateParameter, job_statusParameter);
         }
+    
+        public virtual ObjectResult<sp_getalljobs_Result> sp_getalljobs()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_getalljobs_Result>("sp_getalljobs");
+        }
+    
+        public virtual int sp_updateJobStatus(Nullable<System.DateTime> today)
+        {
+            var todayParameter = today.HasValue ?
+                new ObjectParameter("today", today) :
+                new ObjectParameter("today", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_updateJobStatus", todayParameter);
+        }
     }
 }
