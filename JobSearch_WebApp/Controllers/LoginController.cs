@@ -34,7 +34,7 @@ namespace JobSearch_WebApp.Controllers
                 string logtype = dbobj.sp_log_type(clsobj.username, clsobj.password).FirstOrDefault();
                 if (logtype == "user")
                 {
-                    return RedirectToAction("user_pageload");
+                    return RedirectToAction("getalljob_Index", "getalljob");
                 }
                 else
                 {
