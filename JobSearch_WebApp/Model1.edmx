@@ -62,6 +62,7 @@
           <Parameter Name="una" Type="varchar" Mode="In" />
           <Parameter Name="pw" Type="varchar" Mode="In" />
         </Function>
+        <Function Name="sp_getalljobs" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="sp_InsertJob" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="company_id" Type="int" Mode="In" />
           <Parameter Name="Job_title" Type="varchar" Mode="In" />
@@ -88,6 +89,9 @@
           <Parameter Name="log_type" Type="varchar" Mode="In" />
         </Function>
         <Function Name="sp_max_id" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_updateJobStatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="today" Type="date" Mode="In" />
+        </Function>
         <Function Name="sp_User_Insert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="user_id" Type="int" Mode="In" />
           <Parameter Name="user_name" Type="varchar" Mode="In" />
@@ -214,7 +218,27 @@
             <Parameter Name="last_date" Mode="In" Type="DateTime" />
             <Parameter Name="job_status" Mode="In" Type="String" />
           </FunctionImport>
+          <FunctionImport Name="sp_getalljobs" ReturnType="Collection(JobSearchDBModel.sp_getalljobs_Result)" />
+          <FunctionImport Name="sp_updateJobStatus">
+            <Parameter Name="today" Mode="In" Type="DateTime" />
+          </FunctionImport>
         </EntityContainer>
+        <ComplexType Name="sp_getalljobs_Result">
+          <Property Type="Int32" Name="Job_id" Nullable="false" />
+          <Property Type="Int32" Name="company_id" Nullable="true" />
+          <Property Type="String" Name="Job_title" Nullable="true" MaxLength="250" />
+          <Property Type="String" Name="Job_desc" Nullable="true" />
+          <Property Type="String" Name="Job_loc" Nullable="true" MaxLength="350" />
+          <Property Type="String" Name="Job_type" Nullable="true" MaxLength="100" />
+          <Property Type="Decimal" Name="min_salary" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="max_salary" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="String" Name="experience_required" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Qualification" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Skills" Nullable="true" MaxLength="350" />
+          <Property Type="DateTime" Name="posted_date" Nullable="true" />
+          <Property Type="DateTime" Name="last_date" Nullable="true" />
+          <Property Type="String" Name="job_status" Nullable="true" MaxLength="50" />
+        </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -272,6 +296,27 @@
           <FunctionImportMapping FunctionImportName="sp_max_id" FunctionName="JobSearchDBModel.Store.sp_max_id" />
           <FunctionImportMapping FunctionImportName="sp_User_Insert" FunctionName="JobSearchDBModel.Store.sp_User_Insert" />
           <FunctionImportMapping FunctionImportName="sp_InsertJob" FunctionName="JobSearchDBModel.Store.sp_InsertJob" />
+          <FunctionImportMapping FunctionImportName="sp_getalljobs" FunctionName="JobSearchDBModel.Store.sp_getalljobs">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="JobSearchDBModel.sp_getalljobs_Result">
+                <ScalarProperty Name="Job_id" ColumnName="Job_id" />
+                <ScalarProperty Name="company_id" ColumnName="company_id" />
+                <ScalarProperty Name="Job_title" ColumnName="Job_title" />
+                <ScalarProperty Name="Job_desc" ColumnName="Job_desc" />
+                <ScalarProperty Name="Job_loc" ColumnName="Job_loc" />
+                <ScalarProperty Name="Job_type" ColumnName="Job_type" />
+                <ScalarProperty Name="min_salary" ColumnName="min_salary" />
+                <ScalarProperty Name="max_salary" ColumnName="max_salary" />
+                <ScalarProperty Name="experience_required" ColumnName="experience_required" />
+                <ScalarProperty Name="Qualification" ColumnName="Qualification" />
+                <ScalarProperty Name="Skills" ColumnName="Skills" />
+                <ScalarProperty Name="posted_date" ColumnName="posted_date" />
+                <ScalarProperty Name="last_date" ColumnName="last_date" />
+                <ScalarProperty Name="job_status" ColumnName="job_status" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_updateJobStatus" FunctionName="JobSearchDBModel.Store.sp_updateJobStatus" />
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
