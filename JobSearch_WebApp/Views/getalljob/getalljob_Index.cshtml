@@ -1,0 +1,195 @@
+﻿@model JobSearch_WebApp.Models.jobsearch
+@{
+    ViewBag.Title = "getalljob_Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    /* Job table container */
+    .job-table-container {
+        background-color: white;
+        border-radius: 10px;
+        overflow-x: hidden; /* no horizontal drag */
+    }
+
+    .job-table {
+        width: 100%;
+        margin-bottom: 0;
+        table-layout: fixed; /* columns follow the widths below */
+        font-size: 13px;
+    }
+
+        .job-table thead {
+            background-color: #243447;
+            color: white;
+        }
+
+            .job-table thead th {
+                padding: 12px 8px;
+                border: none;
+                white-space: normal; /* allow header text to wrap */
+                word-wrap: break-word;
+            }
+
+        .job-table tbody td {
+            padding: 12px 8px;
+            vertical-align: top;
+            line-height: 1.5;
+            word-wrap: break-word;
+            overflow-wrap: anywhere; /* long words/skills wrap */
+        }
+
+        .job-table tbody tr:hover {
+            background-color: #f0f6ff;
+        }
+
+        /* Column widths (total = 100%) */
+        .job-table th:nth-child(1) {
+            width: 9%;
+        }
+        /* title */
+        .job-table th:nth-child(2) {
+            width: 18%;
+        }
+        /* description */
+        .job-table th:nth-child(3) {
+            width: 8%;
+        }
+        /* location */
+        .job-table th:nth-child(4) {
+            width: 7%;
+        }
+        /* type */
+        .job-table th:nth-child(5) {
+            width: 7%;
+        }
+        /* min salary */
+        .job-table th:nth-child(6) {
+            width: 7%;
+        }
+        /* max salary */
+        .job-table th:nth-child(7) {
+            width: 8%;
+        }
+        /* experience */
+        .job-table th:nth-child(8) {
+            width: 10%;
+        }
+        /* qualification */
+        .job-table th:nth-child(9) {
+            width: 12%;
+        }
+        /* skills */
+        .job-table th:nth-child(10) {
+            width: 8%;
+        }
+        /* last date */
+        .job-table th:nth-child(11) {
+            width: 6%;
+        }
+    /* apply */
+
+    .apply-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+    .search-box input[type="text"] {
+        width: 100%;
+        height: 42px;
+        padding: 8px 12px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        outline: none;
+    }
+        .search-box input[type="text"]:focus {
+            border-color: #4a90e2;
+            box-shadow: 0 0 5px rgba(74,144,226,0.25);
+        }
+    .search-btn {
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+        .search-btn:hover {
+            background-color: #1d4ed8;
+            color: white;
+        }
+    .apply-btn {
+        background-color: #16a34a;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+        .apply-btn:hover {
+            background-color: #15803d;
+            color: white;
+        }
+    .job-heading {
+        font-size: 30px;
+        font-weight: 600;
+        color: #243447;
+        margin-bottom: 25px;
+    }
+
+</style>
+<div class="job-page">
+    <h2 class="job-heading">Step Into Your Future: Uncover opportunities </h2>
+    <br />
+   
+    @using (Html.BeginForm("searchjob_click", "getalljob", FormMethod.Post))
+    {
+<div class="search-box">
+    <table style="width:100%">
+        <tr>
+            <td style="padding:5px; width:30%">@Html.TextBoxFor(m => m.job_skills, new { placeholder = "Search skills...", @class = "form-control" })</td>
+            <td style="padding:5px; width:30%">@Html.TextBoxFor(m => m.job_loc, new { placeholder = "Search location...", @class = "form-control" })</td>
+            <td style="padding:5px; width:30%">@Html.TextBoxFor(m => m.job_exp, new { placeholder = "Search experience...", @class = "form-control" })</td>
+            <td style="padding:5px; width:10%">
+                <input type="submit" value="search" class="search-btn" />
+            </td>
+        </tr>
+    </table>
+</div>
+    }
+    <br />
+    <div class="job-table-container">
+        <table class="table table-hover job-table">
+            <thead>
+                <tr>
+                    <th>job title</th>
+                    <th>job description</th>
+                    <th>job location</th>
+                    <th>job type</th>
+                    <th>minimum salary</th>
+                    <th>maximum salary</th>
+                    <th>experience required</th>
+                    <th>qualification required</th>
+                    <th>skills required</th>
+                    <th>last date to apply</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in ViewBag.alljobs)
+                {
+                    <tr>
+                        <td>@item.Job_title</td>
+                        <td>@item.Job_desc</td>
+                        <td>@item.Job_loc</td>
+                        <td>@item.Job_type</td>
+                        <td>@item.min_salary</td>
+                        <td>@item.max_salary</td>
+                        <td>@item.experience_required</td>
+                        <td>@item.Qualification</td>
+                        <td>@item.Skills</td>
+                        <td>@item.last_date.ToString("yyyy-MM-dd")</td>
+                        <td><input type="submit" value="Apply" class="apply-btn"/></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    </div>

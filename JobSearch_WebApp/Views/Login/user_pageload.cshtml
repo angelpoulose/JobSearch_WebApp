@@ -1,8 +1,59 @@
-﻿
+﻿@model JobSearch_WebApp.Models.jobsearch
 @{
     ViewBag.Title = "user_pageload";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h2>user_pageload</h2>
+<h2>Step Into Your Future: Uncover opportunities </h2>
+<br />
+@using (Html.BeginForm("searchjob_click", "getalljob", FormMethod.Post))
+{
+    <table>
+        <tr>
+            <td>@Html.TextBoxFor(m => m.job_skills)</td>
+            <td>@Html.TextBoxFor(m => m.job_loc)</td>
+            <td>@Html.TextBoxFor(m => m.job_exp)</td>
+            <td>
+                <input type="submit" value="search" />
+            </td>
+        </tr>
+    </table>
+}
+<br />
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>job title</th>
+                            <th>job description</th>
+                            <th>job location</th>
+                            <th>job type</th>
+                            <th>minimum salary</th>
+                            <th>maximum salary</th>
+                            <th>experience required</th>
+                            <th>qualification required</th>
+                            <th>skills required</th>
+                            <th>last date to apply</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in ViewBag.alljobs)
+                        {
+                            <tr>
+                            <td>@item.Job_title</td>
+                            <td>@item.Job_desc</td>
+                            <td>@item.Job_loc</td>
+                            <td>@item.Job_type</td>
+                            <td>@item.min_salary</td>
+                            <td>@item.max_salary</td>
+                            <td>@item.experience_required</td>
+                            <td>@item.Qualification</td>
+                            <td>@item.Skills</td>
+                            <td>@item.last_date</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            
+
 
