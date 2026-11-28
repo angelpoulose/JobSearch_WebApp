@@ -1,0 +1,66 @@
+﻿
+@{
+    ViewBag.Title = "Applications Received";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .job-table-container { margin: 3% auto; padding: 18px; overflow-x: auto; background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.16); }
+    .job-heading { margin: 24px 0; text-align: center; color: #243447; font-size: 30px; font-weight: 600; }
+    .job-table { width: 100%; min-width: 900px; font-size: 13px; }
+    .job-table thead { background: #243447; color: #fff; }
+    .job-table thead th { padding: 12px 8px; border: 0; }
+    .job-table tbody td { padding: 12px 8px; vertical-align: top; line-height: 1.5; overflow-wrap: anywhere; }
+    .job-table tbody tr:hover { background: #f0f6ff; }
+</style>
+<h2 class="job-heading">Applications Received</h2>
+
+<div class="job-table-container">
+    <table class="table table-hover job-table">
+        <thead>
+            <tr>
+                <th>Applicant Name</th>
+                <th>Applied Job Position</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Qualification</th>
+                <th>Experience (Years)</th>
+                <th>Skills</th>
+                <th>Applied Date</th>
+                <th>Resume</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in ViewBag.getallapplications)
+            {
+            <tr>
+                <td>@item.user_name</td>
+                <td>@item.Job_title</td>
+                <td>@item.user_email</td>
+                <td>@item.user_phone</td>
+                <td>@item.Applicant_Qualification</td>
+                <td>@item.user_experience_years</td>
+                <td>@item.Applicant_Skills</td>
+                <td>@item.applied_date.ToString("dd-MM-yyyy")</td>
+
+                <td>
+                    @Html.ActionLink(
+                        "View Resume",
+                        "ViewResume",
+                        new { id = item.Application_id },
+                        new { target = "_blank", @class = "btn btn-primary" }
+                    )
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    @{
+        if (TempData["msg"] != null)
+        {
+            <script>
+                    alert('@TempData["msg"] ')
+            </script>
+        }
+    }
+</div>
