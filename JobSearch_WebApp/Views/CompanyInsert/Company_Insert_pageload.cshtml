@@ -1,11 +1,19 @@
 ﻿@model JobSearch_WebApp.Models.CompanyInsert
 @{
-    ViewBag.Title = "Company_Insert_pageload";
+    ViewBag.Title = "Company Registration";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h2>Company_Insert_pageload</h2>
-<div>
+<style>
+    .form-card { max-width: 700px; margin: 3% auto; padding: 28px 36px; background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.16); }
+    .form-card h2 { margin: 0 0 24px; text-align: center; color: #243447; }
+    .form-card form > div { margin-bottom: 8px; }
+    .form-card input:not([type=submit]), .form-card textarea { width: 100%; max-width: none; min-height: 38px; padding: 8px 10px; border: 1px solid #ced4da; border-radius: 5px; box-sizing: border-box; }
+    .form-card input[type=submit] { margin-top: 12px; padding: 10px 20px; border: 0; border-radius: 5px; background: #2563eb; color: #fff; cursor: pointer; }
+    .form-card .field-validation-error { color: #b91c1c; }
+</style>
+<div class="form-card">
+<h2>Company Registration</h2>
     @using (Html.BeginForm("RegisterClick", "CompanyInsert", FormMethod.Post))
     {
         <div>
@@ -82,4 +90,5 @@
         <input type="submit" value="Register" />
         @Html.DisplayFor(m => m.msg)
     }
+</div>
 </div>
