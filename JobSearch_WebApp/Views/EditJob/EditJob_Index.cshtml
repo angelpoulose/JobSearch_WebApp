@@ -1,0 +1,88 @@
+﻿
+@{
+    ViewBag.Title = "Manage Job Posts";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .job-table-container { margin: 3% auto; padding: 18px; overflow-x: auto; background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.16); }
+    .job-heading { margin: 24px 0; text-align: center; color: #243447; font-size: 30px; font-weight: 600; }
+    .job-table { width: 100%; min-width: 900px; font-size: 13px; }
+    .job-table thead { background: #243447; color: #fff; }
+    .job-table thead th { padding: 12px 8px; border: 0; }
+    .job-table tbody td { padding: 12px 8px; vertical-align: top; line-height: 1.5; overflow-wrap: anywhere; }
+    .job-table tbody tr:hover { background: #f0f6ff; }
+    .job-table a { display: inline-block; padding: 7px 10px; border-radius: 5px; background: #2563eb; color: #fff; text-decoration: none; }
+    .status-btn {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 5px;
+        background: #2563eb;
+        color: #fff;
+        text-decoration: none;
+        white-space: nowrap; /* keeps the label on one line */
+        font-size: 12px;
+    }
+
+        .status-btn:hover {
+            background: #1d4ed8;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .job-table td:last-child,
+    .job-table th:last-child {
+        white-space: nowrap;
+        text-align: center;
+        vertical-align: middle;
+    }
+</style>
+<h2 class="job-heading">All Jobs Added</h2>
+
+    <div class="job-table-container">
+        <table class="table table-hover job-table">
+            <thead>
+                <tr>
+                    <th>job title</th>
+                    <th>job description</th>
+                    <th>job location</th>
+                    <th>job type</th>
+                    <th>minimum salary</th>
+                    <th>maximum salary</th>
+                    <th>experience required</th>
+                    <th>qualification required</th>
+                    <th>skills required</th>
+                    <th>last date to apply</th>
+                    <th>action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in ViewBag.alljobsofcompany)
+                {
+                    <tr>
+                        <td>@item.Job_title</td>
+                        <td>@item.Job_desc</td>
+                        <td>@item.Job_loc</td>
+                        <td>@item.Job_type</td>
+                        <td>@item.min_salary</td>
+                        <td>@item.max_salary</td>
+                        <td>@item.experience_required</td>
+                        <td>@item.Qualification</td>
+                        <td>@item.Skills</td>
+                        <td>@item.last_date.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            @Html.ActionLink("set to not available","EditJobStatus_click",new { jid=item.Job_id}, new { @class = "status-btn" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @{
+            if (TempData["msg"] != null)
+            {
+                <script>
+                    alert('@TempData["msg"] ')
+                </script>
+            }
+        }
+    </div>
