@@ -8,6 +8,8 @@
         <EntityTypeShape EntityType="JobSearchDBModel.Company_table" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="JobSearchDBModel.login_table" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="JobSearchDBModel.User_Table" Width="1.5" PointX="4.875" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="JobSearchDBModel.Job_table" Width="1.5" PointX="0.75" PointY="4.75" />
+        <EntityTypeShape EntityType="JobSearchDBModel.Job_ApplicationTable" Width="1.5" PointX="3.375" PointY="5.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

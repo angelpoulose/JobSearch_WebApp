@@ -30,6 +30,8 @@ namespace JobSearch_WebApp
         public virtual DbSet<Company_table> Company_table { get; set; }
         public virtual DbSet<login_table> login_table { get; set; }
         public virtual DbSet<User_Table> User_Table { get; set; }
+        public virtual DbSet<Job_table> Job_table { get; set; }
+        public virtual DbSet<Job_ApplicationTable> Job_ApplicationTable { get; set; }
     
         public virtual int sp_company_Insert(Nullable<int> com_id, string company_name, string company_email, Nullable<long> company_phone, string loc, string website, string status)
         {
@@ -255,6 +257,111 @@ namespace JobSearch_WebApp
                 new ObjectParameter("today", typeof(System.DateTime));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_updateJobStatus", todayParameter);
+        }
+    
+        public virtual int sp_jobsearch(string qry)
+        {
+            var qryParameter = qry != null ?
+                new ObjectParameter("qry", qry) :
+                new ObjectParameter("qry", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_jobsearch", qryParameter);
+        }
+    
+        public virtual int sp_CountUserAppliedJobWithID(Nullable<int> uid, Nullable<int> jid, ObjectParameter status)
+        {
+            var uidParameter = uid.HasValue ?
+                new ObjectParameter("uid", uid) :
+                new ObjectParameter("uid", typeof(int));
+    
+            var jidParameter = jid.HasValue ?
+                new ObjectParameter("Jid", jid) :
+                new ObjectParameter("Jid", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_CountUserAppliedJobWithID", uidParameter, jidParameter, status);
+        }
+    
+        public virtual ObjectResult<sp_GetJobDatawithID_Result> sp_GetJobDatawithID(Nullable<int> jid)
+        {
+            var jidParameter = jid.HasValue ?
+                new ObjectParameter("jid", jid) :
+                new ObjectParameter("jid", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_GetJobDatawithID_Result>("sp_GetJobDatawithID", jidParameter);
+        }
+    
+        public virtual int sp_PostApplication(Nullable<int> uid, Nullable<int> jid, Nullable<int> cid, string resume, Nullable<System.DateTime> appl_date, string appl_status)
+        {
+            var uidParameter = uid.HasValue ?
+                new ObjectParameter("uid", uid) :
+                new ObjectParameter("uid", typeof(int));
+    
+            var jidParameter = jid.HasValue ?
+                new ObjectParameter("jid", jid) :
+                new ObjectParameter("jid", typeof(int));
+    
+            var cidParameter = cid.HasValue ?
+                new ObjectParameter("cid", cid) :
+                new ObjectParameter("cid", typeof(int));
+    
+            var resumeParameter = resume != null ?
+                new ObjectParameter("resume", resume) :
+                new ObjectParameter("resume", typeof(string));
+    
+            var appl_dateParameter = appl_date.HasValue ?
+                new ObjectParameter("appl_date", appl_date) :
+                new ObjectParameter("appl_date", typeof(System.DateTime));
+    
+            var appl_statusParameter = appl_status != null ?
+                new ObjectParameter("appl_status", appl_status) :
+                new ObjectParameter("appl_status", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_PostApplication", uidParameter, jidParameter, cidParameter, resumeParameter, appl_dateParameter, appl_statusParameter);
+        }
+    
+        public virtual ObjectResult<sp_getalljobsUsingCid_Result> sp_getalljobsUsingCid(Nullable<int> cid)
+        {
+            var cidParameter = cid.HasValue ?
+                new ObjectParameter("cid", cid) :
+                new ObjectParameter("cid", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_getalljobsUsingCid_Result>("sp_getalljobsUsingCid", cidParameter);
+        }
+    
+        public virtual int sp_updateJobStatusbycompany(Nullable<int> jid)
+        {
+            var jidParameter = jid.HasValue ?
+                new ObjectParameter("jid", jid) :
+                new ObjectParameter("jid", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_updateJobStatusbycompany", jidParameter);
+        }
+    
+        public virtual ObjectResult<sp_getallapplicationsForCompany_Result> sp_getallapplicationsForCompany(Nullable<int> cid)
+        {
+            var cidParameter = cid.HasValue ?
+                new ObjectParameter("cid", cid) :
+                new ObjectParameter("cid", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_getallapplicationsForCompany_Result>("sp_getallapplicationsForCompany", cidParameter);
+        }
+    
+        public virtual ObjectResult<sp_getallapplicationsForCompany1_Result> sp_getallapplicationsForCompany1(Nullable<int> cid)
+        {
+            var cidParameter = cid.HasValue ?
+                new ObjectParameter("cid", cid) :
+                new ObjectParameter("cid", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_getallapplicationsForCompany1_Result>("sp_getallapplicationsForCompany1", cidParameter);
+        }
+    
+        public virtual ObjectResult<sp_getallapplicationsForCompany2_Result> sp_getallapplicationsForCompany2(Nullable<int> cid)
+        {
+            var cidParameter = cid.HasValue ?
+                new ObjectParameter("cid", cid) :
+                new ObjectParameter("cid", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_getallapplicationsForCompany2_Result>("sp_getallapplicationsForCompany2", cidParameter);
         }
     }
 }
