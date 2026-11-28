@@ -1,10 +1,18 @@
 ﻿
 @{
-    ViewBag.Title = "company_Pageload";
+    ViewBag.Title = "Company Dashboard";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h2>company_Pageload</h2>
-<div>
+<style>
+    .dashboard-card { max-width: 650px; margin: 5% auto; padding: 30px; background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.16); }
+    .dashboard-card h2 { margin: 0 0 24px; text-align: center; color: #243447; }
+    .dashboard-card a { display: block; margin: 12px 0; padding: 14px 18px; border-radius: 6px; background: #2563eb; color: #fff; text-decoration: none; }
+    .dashboard-card a:hover { background: #1d4ed8; }
+</style>
+<div class="dashboard-card">
+    <h2>Company Dashboard</h2>
     @Html.ActionLink("Create Job Post", "JobInsert_pageload", "JobInsert")
+    @Html.ActionLink("Edit Job", "EditJob_Index", "EditJob")
+    @Html.ActionLink("View Applied user Applications", "ViewAllJobsOfAll_Index", "ViewJobsOfAllUsers")
 </div>
