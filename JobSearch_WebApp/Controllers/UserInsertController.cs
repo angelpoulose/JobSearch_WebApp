@@ -74,12 +74,12 @@ namespace JobSearch_WebApp.Controllers
             {
                 new stclass{ sid=1,sname="Kerala" },
                 new stclass{ sid=2,sname="TamilNadu"},
-                new stclass{ sid=1,sname="Karnataka" },
-                new stclass{ sid=2,sname="UttarPradesh"},
-                new stclass{ sid=1,sname="Telengana" },
-                new stclass{ sid=2,sname="Andhra Pradesh"},
-                new stclass{ sid=1,sname="Goa" },
-                new stclass{ sid=2,sname="Madhya Pradesh"},
+                new stclass{ sid=3,sname="Karnataka" },
+                new stclass{ sid=4,sname="UttarPradesh"},
+                new stclass{ sid=5,sname="Telengana" },
+                new stclass{ sid=6,sname="Andhra Pradesh"},
+                new stclass{ sid=7,sname="Goa" },
+                new stclass{ sid=8,sname="Madhya Pradesh"},
             };
                 
                 ViewBag.AllStates = new SelectList(stlist, "sid", "sname");
