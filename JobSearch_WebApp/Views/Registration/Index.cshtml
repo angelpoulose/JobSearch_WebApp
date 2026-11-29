@@ -1,0 +1,209 @@
+﻿
+@{ ViewBag.Title = "Create Account";
+                Layout = null; }
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Create Account - JobNest</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .registration-container {
+            max-width: 950px;
+            margin: 60px auto;
+            padding: 40px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+            .heading h1 {
+                font-size: 32px;
+                color: #0f172a;
+                margin-bottom: 12px;
+            }
+
+            .heading p {
+                color: #64748b;
+                font-size: 17px;
+            }
+
+        .registration-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: 0.3s ease;
+        }
+
+            .registration-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+                border-color: #2563eb;
+            }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 15px;
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background-color: #eff6ff;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            flex-shrink: 0;
+        }
+
+        .card-header h2 {
+            font-size: 21px;
+            margin: 0;
+            color: #0f172a;
+        }
+
+        .registration-card p {
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .register-link {
+            color: #2563eb;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .registration-card:hover .register-link {
+            color: #1d4ed8;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+            .back-link a {
+                color: #64748b;
+                text-decoration: none;
+            }
+
+                .back-link a:hover {
+                    color: #2563eb;
+                }
+
+        @@media(max-width:600px) {
+            .registration-container {
+                margin: 20px auto;
+                padding: 20px;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+
+            .registration-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="registration-container">
+
+        <!-- HEADING -->
+        <div class="heading">
+            <h1>Create an account</h1>
+            <p>Choose how you want to use our platform</p>
+        </div>
+
+
+        <!-- JOB SEEKER REGISTRATION -->
+        <a href="@Url.Action("UserInsert_pageload", "UserInsert")"
+           class="registration-card">
+
+            <div class="card-header">
+
+                <div class="icon-box">
+                    👤
+                </div>
+
+                <h2>I'm looking for a job</h2>
+
+            </div>
+
+            <p>
+                Explore job opportunities, apply for jobs
+                and manage your applications.
+            </p>
+
+            <div class="register-link">
+                Register as Job Seeker →
+            </div>
+
+        </a>
+
+
+        <!-- COMPANY REGISTRATION -->
+        <a href="@Url.Action("Company_Insert_pageload", "CompanyInsert")"
+           class="registration-card">
+
+            <div class="card-header">
+
+                <div class="icon-box">
+                    🏢
+                </div>
+
+                <h2>I'm hiring</h2>
+
+            </div>
+
+            <p>
+                Create your company profile, post job openings
+                and find candidates.
+            </p>
+
+            <div class="register-link">
+                Register as Company →
+            </div>
+
+        </a>
+
+
+        <!-- BACK TO HOME -->
+        <div class="back-link">
+            <a href="@Url.Action("Index", "Home2")">
+                ← Back to Home
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
