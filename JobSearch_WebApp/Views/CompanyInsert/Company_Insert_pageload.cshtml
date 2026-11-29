@@ -11,9 +11,23 @@
     .form-card input:not([type=submit]), .form-card textarea { width: 100%; max-width: none; min-height: 38px; padding: 8px 10px; border: 1px solid #ced4da; border-radius: 5px; box-sizing: border-box; }
     .form-card input[type=submit] { margin-top: 12px; padding: 10px 20px; border: 0; border-radius: 5px; background: #2563eb; color: #fff; cursor: pointer; }
     .form-card .field-validation-error { color: #b91c1c; }
+    .login-btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #198754;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+
+        .login-btn:hover {
+            background-color: #157347;
+            color: white;
+        }
 </style>
 <div class="form-card">
-<h2>Company Registration</h2>
+    <h2>Company Registration</h2>
     @using (Html.BeginForm("RegisterClick", "CompanyInsert", FormMethod.Post))
     {
         <div>
@@ -89,6 +103,12 @@
         </div>
         <input type="submit" value="Register" />
         @Html.DisplayFor(m => m.msg)
+
+        <div style="margin-top:15px;">
+            <a href="@Url.Action("Login_Pageload", "Login")" class="login-btn">
+                Login
+            </a>
+        </div>
     }
 </div>
 </div>
