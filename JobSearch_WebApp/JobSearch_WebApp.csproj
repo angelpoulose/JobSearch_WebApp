@@ -135,6 +135,7 @@
     <Compile Include="Controllers\CompanyInsertController.cs" />
     <Compile Include="Controllers\EditJobController.cs" />
     <Compile Include="Controllers\getalljobController.cs" />
+    <Compile Include="Controllers\Home2Controller.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\JobInsertController.cs" />
     <Compile Include="Controllers\LoginController.cs" />
@@ -260,6 +261,7 @@
     <Content Include="Views\AddApplication\Applicationload.cshtml" />
     <Content Include="Views\EditJob\EditJob_Index.cshtml" />
     <Content Include="Views\ViewJobsOfAllUsers\ViewAllJobsOfAll_Index.cshtml" />
+    <Content Include="Views\Home2\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="ApplicationResume\" />

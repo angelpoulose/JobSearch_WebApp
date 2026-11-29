@@ -1,0 +1,181 @@
+﻿
+@{ ViewBag.Title = "Index";
+   Layout = null;
+   }
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f8fafc;
+    }
+
+    .navbar-custom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 8%;
+        background-color: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: #2563eb;
+        text-decoration: none;
+    }
+
+    .nav-buttons a {
+        text-decoration: none;
+        margin-left: 15px;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .login-btn {
+        color: #2563eb;
+        border: 1px solid #2563eb;
+    }
+
+    .signup-btn {
+        color: white;
+        background-color: #2563eb;
+    }
+
+        .signup-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+    .hero {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 50px 8%;
+        gap: 40px;
+    }
+
+    .hero-content {
+        max-width: 600px;
+    }
+
+        .hero-content h1 {
+            font-size: 52px;
+            color: #0f172a;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+            .hero-content h1 span {
+                color: #2563eb;
+            }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero-content a {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #2563eb;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+    .hero-image {
+        max-width: 480px;
+        width: 100%;
+    }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+        }
+
+    .footer {
+        text-align: center;
+        padding: 20px;
+        color: #64748b;
+        background-color: white;
+    }
+
+    @@media(max-width:768px) {
+        .hero {
+            flex-direction: column;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 36px;
+        }
+
+        .hero-image {
+            max-width: 350px;
+        }
+    }
+</style>
+
+<!-- NAVBAR -->
+<nav class="navbar-custom">
+
+    <a href="@Url.Action("Index", "Home")" class="logo">
+        JobNest
+    </a>
+
+    <div class="nav-buttons">
+
+        <a href="@Url.Action("Index", "Login")" class="login-btn">
+            Login
+        </a>
+
+        <a href="@Url.Action("Index", "Registration")" class="signup-btn">
+            Sign Up
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Find the job<br />
+            <span>you deserve.</span>
+        </h1>
+
+        <p>
+            Discover opportunities, connect with employers,
+            and take the next step in your career.
+            Your journey towards the right job starts here.
+        </p>
+
+        <a href="@Url.Action("Index", "Registration")">
+            Get Started
+        </a>
+
+    </div>
+
+    <img src="~/PHS/home_img.jpg"
+         alt="People working and exploring career opportunities" />
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <p>© @DateTime.Now.Year JobNest. All rights reserved.</p>
+
+</footer>
