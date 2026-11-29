@@ -1,24 +1,115 @@
-﻿body {
-    padding-top: 50px;
-    padding-bottom: 20px;
+﻿:root {
+    --jn-navy: #0f2742;
+    --jn-teal: #14b8a6;
+    --jn-teal-dark: #0d9488;
+    --jn-bg: #f4f7fa;
+    --jn-text: #2d3a4a;
 }
 
-/* Set padding to keep content from hitting the edges */
+body {
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    background: var(--jn-bg);
+    color: var(--jn-text);
+    padding-top: 70px;
+}
+
+/* Navbar */
+.jn-navbar {
+    background: linear-gradient(90deg, var(--jn-navy), #1b4068);
+    border: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
+}
+
+    .jn-navbar .navbar-brand {
+        color: #fff;
+        font-weight: 600;
+        font-size: 22px;
+        letter-spacing: .5px;
+    }
+
+        .jn-navbar .navbar-brand:hover {
+            color: var(--jn-teal);
+        }
+
+    .jn-navbar .navbar-nav > li > a {
+        color: #d7e3f0;
+        font-weight: 500;
+        padding-bottom: 17px;
+        border-bottom: 3px solid transparent;
+        transition: all .2s ease;
+    }
+
+        .jn-navbar .navbar-nav > li > a:hover,
+        .jn-navbar .navbar-nav > li > a:focus {
+            color: #fff;
+            background: transparent;
+            border-bottom-color: var(--jn-teal);
+        }
+
+    .jn-navbar .navbar-toggle {
+        border-color: rgba(255,255,255,.4);
+    }
+
+        .jn-navbar .navbar-toggle .icon-bar {
+            background: #fff;
+        }
+
+/* Content card */
 .body-content {
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-top: 20px;
+    padding-bottom: 40px;
+    min-height: 70vh;
 }
 
-/* Override the default bootstrap behavior where horizontal description lists 
-   will truncate terms that are too long to fit in the left column 
-*/
-.dl-horizontal dt {
-    white-space: normal;
+.jn-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 25px 30px;
+    box-shadow: 0 4px 16px rgba(15, 39, 66, .08);
 }
 
-/* Set width on the form input elements since they're 100% wide by default */
-input,
-select,
-textarea {
-    max-width: 280px;
+/* Buttons & links */
+a {
+    color: var(--jn-teal-dark);
 }
+
+    a:hover {
+        color: var(--jn-navy);
+        text-decoration: none;
+    }
+
+.btn-primary {
+    background: var(--jn-teal);
+    border-color: var(--jn-teal-dark);
+    border-radius: 6px;
+}
+
+    .btn-primary:hover, .btn-primary:focus {
+        background: var(--jn-teal-dark);
+        border-color: var(--jn-teal-dark);
+    }
+
+h1, h2, h3 {
+    color: var(--jn-navy);
+    font-weight: 600;
+}
+
+/* Footer */
+.jn-footer {
+    background: var(--jn-navy);
+    color: #b8c7d9;
+    padding: 18px 0;
+    font-size: 13px;
+}
+
+    .jn-footer p {
+        margin: 0;
+    }
+
+    .jn-footer a {
+        color: var(--jn-teal);
+    }
+
+        .jn-footer a:hover {
+            color: #fff;
+        }
