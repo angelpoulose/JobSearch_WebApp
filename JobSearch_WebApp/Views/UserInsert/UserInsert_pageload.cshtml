@@ -12,9 +12,23 @@
     .form-card input[type=submit] { padding: 10px 20px; border: 0; border-radius: 5px; background: #2563eb; color: #fff; cursor: pointer; }
     .form-card input[type=checkbox], .form-card input[type=radio] { margin: 8px; }
     .form-card .field-validation-error { color: #b91c1c; }
+    .login-btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #198754;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+
+        .login-btn:hover {
+            background-color: #157347;
+            color: white;
+        }
 </style>
 <div class="form-card">
-<h2>User Registration</h2>
+    <h2>User Registration</h2>
     @using (Html.BeginForm("RegisterClick", "UserInsert", FormMethod.Post, new { enctype = "multipart/form-data" }))
     {
         <div>
@@ -68,7 +82,7 @@
         <div>
             @foreach (var item in Model.MyQual)
             {
-                <input type="checkbox" value="@item.Value" name="selectedQual" id="@item.Value" checked="@item.IsChecked"/>@Html.Raw(item.Text)
+                <input type="checkbox" value="@item.Value" name="selectedQual" id="@item.Value" checked="@item.IsChecked" />@Html.Raw(item.Text)
             }
         </div>
         <div>
@@ -87,7 +101,7 @@
             <label>Current location:</label>
         </div>
         <div>
-            @Html.TextAreaFor(m=>m.cur_loc)
+            @Html.TextAreaFor(m => m.cur_loc)
         </div>
         <div>
             <label>Skills:</label>
@@ -95,7 +109,7 @@
         <div>
             @foreach (var item in Model.MySkills)
             {
-                <input type="checkbox" value="@item.Value" name="selectedSkills" id="@item.Value" checked="@item.IsChecked"/>@Html.Raw(item.Text)
+                <input type="checkbox" value="@item.Value" name="selectedSkills" id="@item.Value" checked="@item.IsChecked" />@Html.Raw(item.Text)
             }
         </div>
         <div>
@@ -121,6 +135,11 @@
         <div>
             <input type="submit" value="Insert" />
             @Html.DisplayFor(m => m.msg)
+        </div>
+        <div style="margin-top:15px;">
+            <a href="@Url.Action("Login_Pageload", "Login")" class="login-btn">
+                Login
+            </a>
         </div>
     }
 </div>
